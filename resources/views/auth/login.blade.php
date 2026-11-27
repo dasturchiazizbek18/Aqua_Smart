@@ -15,7 +15,6 @@
 
         <div class="form-field">
             <label class="form-label" for="email">Email manzil <span aria-hidden="true">*</span></label>
-            <span id="email-hint" class="field-hint">Masalan: admin@aquasmart.uz</span>
             <input
                 id="email"
                 type="email"
@@ -29,10 +28,9 @@
                 autocapitalize="none"
                 spellcheck="false"
                 enterkeyhint="next"
-                aria-describedby="email-hint"
                 data-error="email-client-error"
             >
-            <div id="email-client-error" class="field-error">To'g'ri email manzilini kiriting (masalan: admin@aquasmart.uz).</div>
+            <div id="email-client-error" class="field-error">To'g'ri email manzilini kiriting.</div>
             @error('email')
                 <div class="server-error" role="alert">{{ $message }}</div>
             @enderror
@@ -78,11 +76,5 @@
         <button type="submit" class="btn-primary" style="inline-size:100%;">
             Admin panelga kirish
         </button>
-
-        <div class="demo-cred-box">
-            <div style="color:var(--aqua-blue-deep);font-weight:700;margin-block-end:0.25rem;">TAQDIMOT ADMIN KIRISH</div>
-            <div>Email: <strong style="color:var(--aqua-navy);">admin@aquasmart.uz</strong></div>
-            <div>Parol: <strong style="color:var(--aqua-navy);">aqua2026</strong></div>
-        </div>
     </form>
 </x-guest-layout>
