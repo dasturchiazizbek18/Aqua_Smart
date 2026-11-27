@@ -5,6 +5,7 @@
 
 :root {
     color-scheme: light;
+    --target-size: 24px;
 
     /* Aqua sky canvas & decorative circles */
     --bg-canvas: #a4e1f2;
@@ -83,6 +84,8 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: calc(5.25rem + env(safe-area-inset-top, 0px));
+    scroll-padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
     background-color: var(--bg-canvas);
     color: var(--text-primary);
     font-family: var(--font-sans);
@@ -96,9 +99,19 @@ html {
     }
 }
 
+@media (pointer: coarse) {
+    :root {
+        --target-size: 44px;
+    }
+}
+
 body.aqua-body {
     margin: 0;
     min-block-size: 100dvh;
+    padding-block-start: env(safe-area-inset-top, 0px);
+    padding-block-end: env(safe-area-inset-bottom, 0px);
+    padding-inline-start: env(safe-area-inset-left, 0px);
+    padding-inline-end: env(safe-area-inset-right, 0px);
     background:
         radial-gradient(38rem 38rem at 88% 4%, var(--bg-orb-1) 0%, var(--bg-orb-1) 52%, transparent 53%),
         radial-gradient(28rem 28rem at 2% 33%, var(--bg-orb-2) 0%, var(--bg-orb-2) 52%, transparent 53%),
@@ -106,12 +119,41 @@ body.aqua-body {
         linear-gradient(180deg, var(--bg-canvas-top) 0%, var(--bg-canvas) 48%, var(--bg-canvas-bottom) 100%);
     color: var(--text-primary);
     line-height: 1.6;
-    overflow-x: clip;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: rgba(11, 132, 196, 0.14);
+}
+
+:where(h1, h2, h3) {
+    text-wrap: balance;
+}
+
+:where(p, li) {
+    text-wrap: pretty;
+}
+
+:where(a, code) {
+    overflow-wrap: anywhere;
+}
+
+img,
+video,
+svg {
+    max-inline-size: 100%;
+}
+
+:where(button, select, textarea, input:not([type="checkbox"], [type="radio"], [type="range"]), [role="button"], nav a, label:has(input[type="checkbox"], input[type="radio"])) {
+    min-block-size: var(--target-size);
 }
 
 .aqua-container {
-    inline-size: min(100% - 2rem, var(--container-max));
+    inline-size: min(100% - 1.5rem, var(--container-max));
     margin-inline: auto;
+}
+
+@media (min-width: 30rem) {
+    .aqua-container {
+        inline-size: min(100% - 2.25rem, var(--container-max));
+    }
 }
 
 @media (min-width: 48rem) {
@@ -427,9 +469,9 @@ body.aqua-body {
 
 .section-title {
     margin: 0 0 0.75rem;
-    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    font-size: clamp(1.45rem, 1.15rem + 1.5vw, 2.25rem);
     font-weight: 800;
-    line-height: 1.15;
+    line-height: 1.16;
     letter-spacing: -0.03em;
     color: var(--aqua-navy);
 }
@@ -577,14 +619,81 @@ body.aqua-body {
 
 .hero-grid {
     display: grid;
-    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
+    grid-template-areas:
+        "intro   drop"
+        "actions actions"
+        "metrics metrics"
+        "live    live";
+    gap: 0.9rem 0.7rem;
     align-items: center;
+}
+
+.hero-intro {
+    grid-area: intro;
+    min-inline-size: 0;
+}
+
+.hero-drop-visual {
+    grid-area: drop;
+    display: grid;
+    place-items: center;
+}
+
+.hero-actions-wrap {
+    grid-area: actions;
+}
+
+.hero-metrics-pair {
+    grid-area: metrics;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    align-items: stretch;
+}
+
+.hero-live-bar {
+    grid-area: live;
+    inline-size: 100%;
+    display: grid;
+    gap: 0.55rem;
 }
 
 @media (min-width: 56rem) {
     .hero-grid {
         grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-        gap: 2.75rem;
+        grid-template-areas:
+            "intro   visual"
+            "actions visual"
+            "actions live";
+        gap: 0.5rem 2.75rem;
+        align-items: start;
+    }
+
+    .hero-drop-visual {
+        grid-area: visual;
+        align-self: center;
+        justify-self: center;
+        padding-block: 1.25rem;
+    }
+
+    .hero-metrics-pair {
+        grid-area: visual;
+        display: grid;
+        grid-template-columns: 1fr;
+        align-content: space-between;
+        min-block-size: 18.5rem;
+        pointer-events: none;
+    }
+
+    .hero-metrics-pair > * {
+        pointer-events: auto;
+    }
+
+    .hero-live-bar {
+        inline-size: min(100%, 27rem);
+        justify-self: center;
+        margin-block-start: 0.5rem;
     }
 }
 
@@ -607,9 +716,9 @@ body.aqua-body {
 
 .hero-title {
     margin: 0 0 1rem;
-    font-size: clamp(2.45rem, 5.2vw, 3.85rem);
+    font-size: clamp(2.1rem, 1.35rem + 3.5vw, 3.8rem);
     font-weight: 800;
-    line-height: 1.06;
+    line-height: 1.07;
     letter-spacing: -0.035em;
     color: var(--aqua-navy);
 }
@@ -619,11 +728,11 @@ body.aqua-body {
 }
 
 .hero-desc {
-    margin: 0 0 1.65rem;
+    margin: 0 0 1.4rem;
     max-inline-size: 31rem;
     color: var(--text-secondary);
     font-size: 1.02rem;
-    line-height: 1.65;
+    line-height: 1.62;
 }
 
 .hero-cta-row {
@@ -633,41 +742,31 @@ body.aqua-body {
     align-items: center;
 }
 
-/* Hero Right: Giant Blue Water Drop + Floating Glass Telemetry Cards */
-.hero-drop-stage {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding-block: 1rem 0.5rem;
-}
-
-.hero-drop-scene {
-    position: relative;
-    inline-size: min(100%, 27rem);
-    min-block-size: 18.5rem;
-    display: grid;
-    place-items: center;
-}
-
+/* Giant Blue Water Drop + Floating Glass Telemetry Cards */
 .hero-drop-svg {
-    inline-size: clamp(9.5rem, 22vw, 12.25rem);
+    inline-size: clamp(7.2rem, 26vw, 12.25rem);
     block-size: auto;
-    filter: drop-shadow(0 22px 34px rgba(11, 132, 196, 0.28));
+    filter: drop-shadow(0 20px 30px rgba(11, 132, 196, 0.28));
 }
 
 .floating-reservoir-card {
-    position: absolute;
-    inset-block-start: 0.75rem;
-    inset-inline-end: 0;
-    min-inline-size: 10.5rem;
     padding: 0.95rem 1.2rem;
     border-radius: var(--radius-lg);
     background: rgba(255, 255, 255, 0.84);
     backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.95);
     box-shadow: var(--shadow-float);
+}
+
+@media (min-width: 56rem) {
+    .floating-reservoir-card {
+        justify-self: end;
+        min-inline-size: 10.5rem;
+    }
+
+    .floating-eff-pill {
+        justify-self: start;
+    }
 }
 
 .floating-reservoir-tag {
@@ -708,9 +807,6 @@ body.aqua-body {
 }
 
 .floating-eff-pill {
-    position: absolute;
-    inset-block-end: 0.75rem;
-    inset-inline-start: 0;
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
@@ -723,13 +819,6 @@ body.aqua-body {
     font-size: 0.82rem;
     font-weight: 700;
     box-shadow: var(--shadow-glass);
-}
-
-.hero-live-bar {
-    inline-size: min(100%, 27rem);
-    margin-block-start: 0.75rem;
-    display: grid;
-    gap: 0.6rem;
 }
 
 .pipe-status-bar {
@@ -2276,5 +2365,984 @@ body.aqua-body {
     .aqua-table--compare {
         --label-2: "Aqua Smart";
         --label-3: "Sanoat filtrlari";
+    }
+}
+
+
+/* ==========================================================================
+   Dedicated Compact Mobile App Layout (2–3 Cards Per Row on Phones)
+   ========================================================================== */
+
+.menu-mobile-only {
+    margin-block-start: 0.35rem;
+    padding-block-start: 0.45rem;
+    border-block-start: 1px solid var(--border-subtle);
+}
+
+.site-header.is-wide .menu-mobile-only {
+    display: none;
+}
+
+/* Safe desktop auto-fit minimums */
+.problem-cards-3 {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+}
+
+.advantages-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.admin-kpi-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+
+.admin-form-grid-2 {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+.impact-strip {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+}
+
+.cycle-strip {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+.specs-mini-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.75rem), 1fr));
+}
+
+/* Tactile press feedback on touch devices */
+@media (prefers-reduced-motion: no-preference) {
+    .btn-primary:active,
+    .btn-secondary:active,
+    .btn-nav-dark:active,
+    .btn-micro:active,
+    .stage-card:active {
+        transform: scale(0.98);
+    }
+}
+
+@media (pointer: coarse) {
+    .aqua-range {
+        block-size: 2rem;
+    }
+
+    /* Keep compact grid cards & micro chips proportional while keeping primary nav/inputs touch-friendly */
+    .stage-card,
+    .btn-micro,
+    .calc-mode-btn,
+    .navy-feature-btn,
+    .admin-radio-label {
+        min-block-size: 34px;
+    }
+}
+
+/* ==========================================================================
+   Compact Mobile & Tablet Layout (<= 768px / 48rem)
+   ========================================================================== */
+@media (max-width: 47.99rem) {
+    .aqua-container {
+        inline-size: min(100% - 1.15rem, var(--container-max));
+    }
+
+    .site-header {
+        inset-block-start: max(0.45rem, env(safe-area-inset-top, 0px));
+        inline-size: calc(100% - 1rem);
+        margin-block-start: 0.45rem;
+    }
+
+    .header-inner {
+        min-block-size: 3.1rem;
+        gap: 0.4rem;
+        padding-inline: 0.8rem 0.42rem;
+    }
+
+    .site-logo {
+        font-size: 0.92rem;
+        gap: 0.35rem;
+    }
+
+    .site-logo svg {
+        inline-size: 20px;
+        block-size: 20px;
+    }
+
+    .menu-button {
+        padding: 0.36rem 0.68rem;
+        font-size: 0.76rem;
+        min-block-size: 36px;
+    }
+
+    .btn-nav-dark {
+        padding: 0.4rem 0.82rem;
+        font-size: 0.76rem;
+        min-block-size: 36px;
+    }
+
+    .btn-nav-ghost {
+        padding: 0.36rem 0.68rem;
+        font-size: 0.74rem;
+        min-block-size: 36px;
+    }
+
+    /* Sleek full-width floating menu sheet under header */
+    .site-menu[popover] {
+        inset-inline: 0.5rem;
+        inline-size: auto;
+        max-inline-size: none;
+        padding: 0.55rem;
+        border-radius: 1.1rem;
+        background: rgba(255, 255, 255, 0.96);
+        box-shadow: 0 20px 48px rgba(11, 32, 51, 0.18);
+    }
+
+    .site-menu[popover] a {
+        padding: 0.58rem 0.85rem;
+        font-size: 0.88rem;
+        border-radius: 0.75rem;
+    }
+
+    /* Compact section rhythm & typography */
+    .aqua-section {
+        padding-block: 1.15rem;
+    }
+
+    .section-tag {
+        font-size: 0.62rem;
+        padding: 0.22rem 0.62rem;
+        margin-block-end: 0.45rem;
+    }
+
+    .section-title {
+        font-size: clamp(1.2rem, 0.95rem + 1.2vw, 1.55rem);
+        margin-block-end: 0.4rem;
+    }
+
+    .section-lead {
+        font-size: 0.8rem;
+        line-height: 1.48;
+    }
+
+    /* Hero compact layout — Left: title + short description, Right: enlarged glossy water drop */
+    .hero-section {
+        padding-block: 0.85rem 0.75rem;
+    }
+
+    .hero-grid {
+        grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+        gap: 0.7rem 0.55rem;
+        align-items: center;
+    }
+
+    .hero-badge {
+        font-size: 0.58rem;
+        padding: 0.24rem 0.6rem;
+        margin-block-end: 0.5rem;
+    }
+
+    .hero-title {
+        font-size: clamp(1.5rem, 1.05rem + 2.4vw, 2.25rem);
+        margin-block-end: 0.45rem;
+    }
+
+    .hero-desc {
+        font-size: 0.76rem;
+        line-height: 1.45;
+        margin-block-end: 0;
+    }
+
+    .hero-drop-visual {
+        padding-block: 0.15rem;
+    }
+
+    .hero-drop-svg {
+        inline-size: clamp(6.6rem, 29vw, 8.6rem);
+        filter: drop-shadow(0 14px 24px rgba(11, 132, 196, 0.28));
+    }
+
+    .hero-cta-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem;
+    }
+
+    .hero-cta-row .btn-primary,
+    .hero-cta-row .btn-secondary {
+        inline-size: 100%;
+        padding: 0.58rem 0.65rem;
+        font-size: 0.78rem;
+        min-block-size: 40px;
+    }
+
+    .hero-highlights {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.35rem;
+        margin-block-start: 0.55rem;
+    }
+
+    .hero-highlight-chip {
+        font-size: 0.67rem;
+        padding: 0.28rem 0.5rem;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .hero-metrics-pair {
+        gap: 0.45rem;
+    }
+
+    .floating-reservoir-card {
+        min-inline-size: 0;
+        padding: 0.68rem 0.78rem;
+        border-radius: 0.95rem;
+    }
+
+    .floating-reservoir-tag {
+        font-size: 0.6rem;
+    }
+
+    .floating-reservoir-val {
+        font-size: 1.45rem;
+    }
+
+    .floating-reservoir-sub {
+        font-size: 0.68rem;
+    }
+
+    .floating-bar-track {
+        margin-block-start: 0.38rem;
+        block-size: 0.28rem;
+    }
+
+    .floating-eff-pill {
+        border-radius: 0.95rem;
+        padding: 0.68rem 0.78rem;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 0.24rem;
+        font-size: 0.74rem;
+        line-height: 1.32;
+    }
+
+    .hero-live-bar {
+        gap: 0.4rem;
+    }
+
+    .pipe-status-bar {
+        flex-wrap: wrap;
+        border-radius: 0.8rem;
+        padding: 0.48rem 0.72rem;
+        font-size: 0.73rem;
+        gap: 0.35rem;
+    }
+
+    .telemetry-sim-bar {
+        padding: 0.42rem 0.55rem;
+        gap: 0.35rem;
+        border-radius: 0.85rem;
+    }
+
+    .telemetry-sim-label {
+        font-size: 0.62rem;
+    }
+
+    .telemetry-sim-actions {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.32rem;
+        inline-size: 100%;
+    }
+
+    .telemetry-sim-actions .btn-micro {
+        justify-content: center;
+        text-align: center;
+        padding: 0.34rem 0.25rem;
+        font-size: 0.67rem;
+    }
+
+    /* 01 — Problem Analysis: 3 COMPACT CARDS IN ONE ROW! */
+    .problem-cards-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.45rem;
+        margin-block-start: 0.75rem !important;
+    }
+
+    .problem-stat-card {
+        padding: 0.7rem 0.6rem;
+        border-radius: 0.95rem;
+    }
+
+    .stat-big {
+        font-size: 1.35rem;
+        margin-block-end: 0.3rem;
+    }
+
+    .problem-stat-title {
+        font-size: 0.74rem;
+        line-height: 1.22;
+        margin-block-end: 0.22rem;
+    }
+
+    .problem-stat-text {
+        font-size: 0.66rem;
+        line-height: 1.38;
+    }
+
+    .stat-footnote {
+        margin-block-start: 0.45rem;
+        padding-block-start: 0.4rem;
+        font-size: 0.6rem;
+        line-height: 1.3;
+    }
+
+    .impact-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.5rem;
+        padding: 0.7rem;
+        margin-block-start: 0.6rem;
+        border-radius: 0.95rem;
+    }
+
+    .impact-strip-item {
+        flex-direction: column;
+        gap: 0.3rem;
+        font-size: 0.67rem;
+        line-height: 1.35;
+    }
+
+    .pillar-check {
+        inline-size: 1.2rem;
+        block-size: 1.2rem;
+        font-size: 0.66rem;
+    }
+
+    /* 02 — Solution Filter Column + 2x2 Cycle Grid */
+    .filter-detail-strip {
+        padding: 0.85rem;
+        gap: 0.85rem;
+        margin-block-start: 0.75rem !important;
+        border-radius: 1rem;
+    }
+
+    .filter-detail-strip svg {
+        max-block-size: 11.5rem;
+    }
+
+    .filter-pillars {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem;
+    }
+
+    .filter-pillars .pillar-row:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .pillar-row {
+        padding: 0.55rem 0.65rem;
+        gap: 0.45rem;
+        font-size: 0.71rem;
+        line-height: 1.38;
+        border-radius: 0.8rem;
+    }
+
+    .cycle-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem;
+        padding: 0.65rem;
+        margin-block-start: 0.6rem;
+        border-radius: 1rem;
+    }
+
+    .cycle-node {
+        padding: 0.6rem 0.65rem;
+        border-radius: 0.75rem;
+    }
+
+    .cycle-step-num {
+        font-size: 0.6rem;
+    }
+
+    .cycle-node strong {
+        font-size: 0.76rem !important;
+    }
+
+    .cycle-node p {
+        font-size: 0.67rem !important;
+        line-height: 1.35;
+    }
+
+    /* 03 — 4-Stage Filtration: COMPACT 2x2 BENTO GRID! */
+    .bento-stages-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+        margin-block-start: 0.75rem;
+    }
+
+    .bento-stage-full {
+        grid-column: auto;
+    }
+
+    .stage-card {
+        padding: 0.75rem 0.72rem;
+        border-radius: 0.95rem;
+    }
+
+    .stage-card-head {
+        margin-block-end: 0.45rem;
+        gap: 0.35rem;
+    }
+
+    .stage-num-badge {
+        inline-size: 1.65rem;
+        block-size: 1.65rem;
+        border-radius: 0.45rem;
+        font-size: 0.76rem;
+    }
+
+    .stage-purity {
+        font-size: 0.62rem;
+        padding: 0.14rem 0.42rem;
+    }
+
+    .stage-title {
+        font-size: 0.8rem;
+        line-height: 1.25;
+        margin-block-end: 0.2rem;
+    }
+
+    .stage-desc {
+        font-size: 0.69rem;
+        line-height: 1.38;
+    }
+
+    .stage-meta {
+        margin-block-start: 0.45rem;
+        padding-block-start: 0.38rem;
+        font-size: 0.61rem;
+    }
+
+    /* 04 & 06 — Dark Navy Mobile Control Card + Prototype Bento */
+    .split-feature-grid {
+        gap: 0.75rem;
+    }
+
+    .navy-control-card,
+    .prototype-card {
+        padding: 1rem 0.9rem;
+        border-radius: 1.1rem;
+        gap: 0.85rem;
+    }
+
+    .navy-control-title {
+        font-size: 1.2rem;
+        margin-block-end: 0.4rem;
+    }
+
+    .navy-control-lead {
+        font-size: 0.78rem;
+        margin-block-end: 0.75rem;
+    }
+
+    .navy-feature-list {
+        gap: 0.45rem;
+    }
+
+    .navy-feature-btn {
+        padding: 0.55rem 0.7rem;
+        font-size: 0.74rem;
+        gap: 0.5rem;
+        border-radius: 0.75rem;
+    }
+
+    .navy-live-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem;
+        padding-block-start: 0.7rem;
+    }
+
+    .navy-mini-metric {
+        padding: 0.6rem 0.68rem;
+        border-radius: 0.75rem;
+    }
+
+    /* Prototype table becomes a crisp 2x2 mini card grid on phones! */
+    .prototype-card .aqua-table {
+        padding: 0.25rem 0;
+    }
+
+    .prototype-card .aqua-table tbody {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem;
+    }
+
+    .prototype-card .aqua-table tbody tr {
+        margin-block-end: 0;
+        border-radius: 0.8rem;
+    }
+
+    .prototype-card .aqua-table tbody th {
+        padding: 0.48rem 0.6rem;
+        font-size: 0.76rem;
+    }
+
+    .prototype-card .aqua-table tbody td {
+        padding: 0.38rem 0.6rem;
+        font-size: 0.69rem;
+        line-height: 1.35;
+    }
+
+    .prototype-card .aqua-table tbody td::before {
+        font-size: 0.6rem !important;
+    }
+
+    .mini-chart-box {
+        margin-block-start: 0.65rem;
+        padding: 0.6rem 0.75rem;
+    }
+
+    .telemetry-chart-svg {
+        block-size: 3.2rem;
+    }
+
+    .specs-mini-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.35rem;
+        margin-block-start: 0.55rem;
+    }
+
+    .spec-chip {
+        padding: 0.42rem 0.4rem;
+        text-align: center;
+    }
+
+    .spec-chip span {
+        font-size: 0.56rem;
+    }
+
+    .spec-chip strong {
+        font-size: 0.67rem;
+    }
+
+    /* 05 — Advantages: COMPACT 2x2 GRID! */
+    .advantages-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+        margin-block-start: 0.75rem;
+    }
+
+    .advantage-card {
+        padding: 0.78rem 0.72rem;
+        border-radius: 0.95rem;
+    }
+
+    .advantage-metric {
+        font-size: 1.25rem;
+        margin-block-end: 0.32rem;
+    }
+
+    .advantage-title {
+        font-size: 0.8rem;
+        margin-block-end: 0.2rem;
+    }
+
+    .advantage-desc {
+        font-size: 0.69rem;
+        line-height: 1.38;
+    }
+
+    /* Comparison Table compact 2x2 cards on phone */
+    .aqua-table--compare tbody {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem;
+    }
+
+    .aqua-table--compare tbody tr {
+        margin-block-end: 0;
+    }
+
+    .aqua-table--compare tbody th {
+        padding: 0.5rem 0.6rem;
+        font-size: 0.74rem;
+    }
+
+    .aqua-table--compare tbody td {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.68rem;
+    }
+
+    /* 07 — Target Market: 2 COLUMNS SIDE-BY-SIDE + 3-COL CALCULATOR! */
+    .market-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+        margin-block-start: 0.75rem;
+    }
+
+    .market-card {
+        padding: 0.78rem 0.72rem;
+        border-radius: 0.95rem;
+    }
+
+    .market-head {
+        gap: 0.45rem;
+        margin-block-end: 0.55rem;
+    }
+
+    .market-head h3 {
+        font-size: 0.84rem !important;
+        line-height: 1.2;
+    }
+
+    .market-head span[style] {
+        font-size: 0.64rem !important;
+    }
+
+    .market-icon {
+        inline-size: 2rem;
+        block-size: 2rem;
+        border-radius: 0.55rem;
+        flex-shrink: 0;
+    }
+
+    .market-icon svg {
+        inline-size: 16px;
+        block-size: 16px;
+    }
+
+    .market-points {
+        gap: 0.4rem;
+    }
+
+    .market-points li {
+        padding: 0.48rem 0.55rem;
+        font-size: 0.69rem;
+        line-height: 1.38;
+        border-radius: 0.65rem;
+    }
+
+    .calc-card {
+        padding: 0.9rem 0.85rem;
+        margin-block-start: 0.65rem;
+        border-radius: 1rem;
+    }
+
+    .calc-grid {
+        gap: 0.85rem;
+    }
+
+    .calc-results {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 0.4rem;
+    }
+
+    .calc-result-box {
+        padding: 0.58rem 0.5rem;
+        border-radius: 0.75rem;
+        text-align: center;
+    }
+
+    .calc-result-box .telemetry-label {
+        font-size: 0.62rem;
+    }
+
+    .calc-result-box > div:last-child {
+        font-size: 0.95rem !important;
+    }
+
+    /* 08 — Roadmap: 3 COLUMNS IN ONE ROW (or 2+1 on ultra-narrow)! */
+    .roadmap-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.45rem;
+        margin-block-start: 0.75rem;
+    }
+
+    .roadmap-step {
+        padding: 0.72rem 0.62rem;
+        border-radius: 0.95rem;
+    }
+
+    .roadmap-code {
+        font-size: 0.58rem;
+        padding: 0.16rem 0.42rem;
+        margin-block-end: 0.45rem;
+    }
+
+    .roadmap-title {
+        font-size: 0.8rem;
+        margin-block-end: 0.25rem;
+    }
+
+    .roadmap-desc {
+        font-size: 0.67rem;
+        line-height: 1.35;
+    }
+
+    .roadmap-list {
+        margin-block-start: 0.45rem;
+        padding-block-start: 0.4rem;
+        gap: 0.25rem;
+        font-size: 0.64rem;
+        line-height: 1.32;
+    }
+
+    .roadmap-kpi {
+        margin-block-start: 0.5rem;
+        padding: 0.38rem 0.45rem;
+        font-size: 0.62rem;
+        line-height: 1.3;
+    }
+
+    /* FAQ compact */
+    .faq-list {
+        gap: 0.45rem;
+        margin-block-start: 0.75rem;
+    }
+
+    .faq-item {
+        border-radius: 0.9rem;
+    }
+
+    .faq-item summary {
+        padding: 0.72rem 0.88rem;
+        font-size: 0.82rem;
+        min-block-size: 44px;
+    }
+
+    .faq-item summary::after {
+        inline-size: 1.45rem;
+        block-size: 1.45rem;
+        font-size: 0.9rem;
+    }
+
+    .faq-answer {
+        padding: 0 0.88rem 0.82rem;
+        font-size: 0.76rem;
+        line-height: 1.5;
+    }
+
+    /* Closing Banner & Footer */
+    .closing-banner {
+        padding: 1.45rem 1rem;
+        border-radius: 1.15rem;
+    }
+
+    .closing-logo-wrap {
+        inline-size: 3.1rem;
+        block-size: 3.1rem;
+        margin-block-end: 0.65rem;
+    }
+
+    .closing-logo-wrap svg {
+        inline-size: 26px;
+        block-size: 26px;
+    }
+
+    .site-footer {
+        margin-block-start: 0.5rem;
+        padding-block: 0.95rem 1.25rem;
+    }
+
+    .footer-inner {
+        justify-content: space-between;
+        font-size: 0.74rem;
+    }
+
+    /* ==================== ADMIN PANEL COMPACT MOBILE ==================== */
+    .admin-main {
+        padding-block: 0.9rem 2rem;
+    }
+
+    /* 4 Admin KPIs in 2x2 grid */
+    .admin-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+        margin-block-end: 0.9rem;
+    }
+
+    .admin-kpi-card {
+        padding: 0.75rem 0.8rem;
+        border-radius: 0.95rem;
+    }
+
+    .admin-kpi-value {
+        font-size: 1.25rem;
+        margin-block: 0.2rem 0.15rem;
+    }
+
+    .telemetry-label {
+        font-size: 0.7rem;
+    }
+
+    .telemetry-note {
+        font-size: 0.66rem;
+    }
+
+    .admin-split-grid {
+        gap: 0.85rem;
+        margin-block-end: 1rem;
+    }
+
+    .admin-panel {
+        padding: 0.95rem 0.85rem;
+        border-radius: 1rem;
+    }
+
+    .admin-panel-head {
+        margin-block-end: 0.75rem;
+        padding-block-end: 0.65rem;
+    }
+
+    .admin-device-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 0.4rem;
+        margin-block-end: 0.8rem;
+        padding-block-end: 0.25rem;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+    }
+
+    .admin-device-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .device-tab {
+        flex-shrink: 0;
+        padding: 0.36rem 0.72rem;
+        font-size: 0.74rem;
+        scroll-snap-align: start;
+    }
+
+    .admin-form-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.55rem;
+    }
+
+    .admin-fieldset {
+        padding: 0.7rem 0.75rem;
+        margin-block-end: 0.7rem;
+    }
+
+    .admin-radio-row {
+        gap: 0.4rem;
+    }
+
+    .admin-radio-label {
+        padding: 0.38rem 0.68rem;
+        font-size: 0.76rem;
+    }
+
+    .form-input {
+        min-block-size: 40px;
+        padding: 0.5rem 0.7rem;
+        font-size: 1rem;
+    }
+
+    .admin-search-bar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr);
+        gap: 0.45rem;
+        margin-block-end: 0.75rem;
+    }
+
+    .admin-search-bar .form-input {
+        max-inline-size: none !important;
+        min-block-size: 38px;
+    }
+
+    .admin-search-bar button[type="submit"],
+    .admin-search-bar a.btn-secondary {
+        grid-column: 1 / -1;
+        inline-size: 100%;
+    }
+
+    .admin-inline-form {
+        justify-content: flex-start !important;
+        inline-size: 100%;
+    }
+}
+
+/* Phones (<= 560px / 35rem) — Clean header & native Bottom-Sheet Dialog */
+@media (max-width: 35rem) {
+    .header-desktop-secondary {
+        display: none !important;
+    }
+
+    /* Native Bottom-Sheet Modal Dialog on Phones */
+    .aqua-dialog {
+        inline-size: 100%;
+        max-inline-size: 100%;
+        max-block-size: 88dvh;
+        margin-inline: 0;
+        margin-block: auto 0;
+        border-radius: 1.4rem 1.4rem 0 0;
+        border-block-end: 0;
+        padding-block-end: env(safe-area-inset-bottom, 0px);
+    }
+
+    .aqua-dialog::before {
+        content: "";
+        display: block;
+        inline-size: 2.5rem;
+        block-size: 0.25rem;
+        margin: 0.55rem auto 0;
+        border-radius: 9999px;
+        background: rgba(11, 32, 51, 0.22);
+    }
+
+    .dialog-header {
+        padding: 0.7rem 1.1rem 0.8rem;
+    }
+
+    .dialog-body {
+        padding: 0.9rem 1.1rem 1.15rem;
+        overflow-y: auto;
+        max-block-size: calc(88dvh - 4.5rem);
+    }
+
+    .auth-card {
+        padding: 1.35rem 1.1rem;
+        border-radius: 1.15rem;
+    }
+}
+
+/* Ultra-Compact Phones (<= 380px / 23.75rem — iPhone SE 320px / 360px Android) */
+@media (max-width: 23.75rem) {
+    /* Switch 3-col dense blocks cleanly to 2-col (with 3rd spanning full width) so text stays crisp */
+    .problem-cards-3,
+    .impact-strip,
+    .roadmap-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .problem-cards-3 > :last-child,
+    .impact-strip > :last-child,
+    .roadmap-grid > :last-child {
+        grid-column: 1 / -1;
+    }
+
+    .specs-mini-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero-drop-svg {
+        inline-size: 5.8rem;
+    }
+
+    .menu-button span {
+        position: absolute;
+        clip-path: inset(50%);
+        overflow: hidden;
+        inline-size: 1px;
+        block-size: 1px;
+        white-space: nowrap;
+    }
+
+    .menu-button {
+        padding: 0.42rem 0.58rem;
     }
 }

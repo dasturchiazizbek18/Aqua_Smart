@@ -2,7 +2,8 @@
 <html lang="uz">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#a4e1f2">
     <meta name="description" content="Aqua Smart — Maishiy kir suvlarni tabiiy qatlamlar orqali qayta tozalovchi hamda suv sarfini masofadan nazorat qiluvchi aqlli tizim.">
     <title>Aqua Smart — Tiniq suv, aqlli nazorat</title>
 
@@ -46,6 +47,7 @@
                     popovertarget="site-menu"
                     popovertargetaction="toggle"
                     aria-controls="site-menu"
+                    aria-label="Menyu"
                 >
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
@@ -60,13 +62,18 @@
                     <li><a href="#kim-uchun">Kim uchun</a></li>
                     <li><a href="#reja">Reja</a></li>
                     <li><a href="#savollar">FAQ</a></li>
+                    <li class="menu-mobile-only">
+                        <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" style="color:var(--aqua-blue-deep);font-weight:700;">
+                            {{ auth()->check() ? 'Admin boshqaruv paneli →' : 'Admin panelga kirish →' }}
+                        </a>
+                    </li>
                 </ul>
             </nav>
 
             <div class="header-actions">
                 <a
                     href="{{ auth()->check() ? route('dashboard') : route('login') }}"
-                    class="btn-nav-ghost"
+                    class="btn-nav-ghost header-desktop-secondary"
                 >
                     {{ auth()->check() ? 'Admin' : 'Kirish' }}
                 </a>
@@ -86,9 +93,15 @@
         <!-- ==================== SLIDE 1 — HERO SECTION ==================== -->
         <section id="asosiy" class="hero-section">
             <div class="aqua-container">
-                <div class="hero-grid">
-                    <!-- Left: Headline & Pitch -->
-                    <div>
+                <div
+                    id="hero-telemetry-panel"
+                    class="hero-grid"
+                    data-water-level="{{ $waterLevel }}"
+                    data-filter-efficiency="{{ $filterEff }}"
+                    data-pipe-status="{{ $pipeStatus }}"
+                >
+                    <!-- 1. Left Top: Badge, Headline & Description -->
+                    <div class="hero-intro">
                         <div class="hero-badge">EKOLOGIK STARTAP LOYIHASI</div>
 
                         <h1 class="hero-title">
@@ -97,9 +110,27 @@
                         </h1>
 
                         <p class="hero-desc">
-                            Maishiy kir suvlarni tabiiy qatlamlar orqali qayta tozalovchi hamda suv sarfini masofadan nazorat qiluvchi aqlli tizim. Xonadon va maktablarda qo'l yuvish suvini isrof qilmasdan yashil hududlarni sug'orishga yo'naltiradi.
+                            Maishiy kir suvlarni tabiiy qatlamlar orqali qayta tozalovchi hamda suv sarfini masofadan nazorat qiluvchi aqlli tizim.
                         </p>
+                    </div>
 
+                    <!-- 2. Top-Right (Mobile) / Center-Right (Desktop): Glossy Blue Water Drop -->
+                    <div class="hero-drop-visual">
+                        <svg class="hero-drop-svg" viewBox="0 0 220 260" fill="none" role="img" aria-label="Aqua Smart tiniq suv tomchisi">
+                            <defs>
+                                <linearGradient id="aquaDropGrad" x1="35" y1="20" x2="185" y2="245" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#199DE0"/>
+                                    <stop offset="55%" stop-color="#0B84C4"/>
+                                    <stop offset="100%" stop-color="#066FA8"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M110 12C69 70 30 118 30 164C30 209.5 65.8 246 110 246C154.2 246 190 209.5 190 164C190 118 151 70 110 12Z" fill="url(#aquaDropGrad)"/>
+                            <path d="M84 96C67 124 61 153 69 182" stroke="#E9F9FF" stroke-width="11" stroke-linecap="round" opacity="0.92"/>
+                        </svg>
+                    </div>
+
+                    <!-- 3. CTA Buttons + 4 Highlights -->
+                    <div class="hero-actions-wrap">
                         <div class="hero-cta-row">
                             <a href="#yechim" class="btn-primary">Tizim bilan tanishish</a>
                             <a href="#kim-uchun" class="btn-secondary">Kim uchun?</a>
@@ -113,63 +144,41 @@
                         </div>
                     </div>
 
-                    <!-- Right: Glossy Blue Water Drop + Floating Telemetry Badges -->
-                    <div
-                        id="hero-telemetry-panel"
-                        class="hero-drop-stage"
-                        data-water-level="{{ $waterLevel }}"
-                        data-filter-efficiency="{{ $filterEff }}"
-                        data-pipe-status="{{ $pipeStatus }}"
-                    >
-                        <div class="hero-drop-scene">
-                            <svg class="hero-drop-svg" viewBox="0 0 220 260" fill="none" role="img" aria-label="Aqua Smart tiniq suv tomchisi">
-                                <defs>
-                                    <linearGradient id="aquaDropGrad" x1="35" y1="20" x2="185" y2="245" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#199DE0"/>
-                                        <stop offset="55%" stop-color="#0B84C4"/>
-                                        <stop offset="100%" stop-color="#066FA8"/>
-                                    </linearGradient>
-                                </defs>
-                                <path d="M110 12C69 70 30 118 30 164C30 209.5 65.8 246 110 246C154.2 246 190 209.5 190 164C190 118 151 70 110 12Z" fill="url(#aquaDropGrad)"/>
-                                <path d="M84 96C67 124 61 153 69 182" stroke="#E9F9FF" stroke-width="11" stroke-linecap="round" opacity="0.92"/>
-                            </svg>
-
-                            <!-- Floating Top-Right Card: REZERVUAR 78% -->
-                            <div class="floating-reservoir-card" aria-label="Rezervuar suv zaxirasi">
-                                <div class="floating-reservoir-tag">REZERVUAR</div>
-                                <div id="hero-water-level" class="floating-reservoir-val">{{ $waterLevel }}%</div>
-                                <div class="floating-reservoir-sub">Toza suv zaxirasi</div>
-                                <div class="floating-bar-track" aria-hidden="true">
-                                    <div id="hero-water-bar" class="floating-bar-fill" style="inline-size: {{ $waterLevel }}%;"></div>
-                                </div>
-                            </div>
-
-                            <!-- Floating Bottom-Left Pill: Filtr samaradorligi 94% -->
-                            <div class="floating-eff-pill">
-                                <span class="status-dot status-dot--pulse" aria-hidden="true"></span>
-                                <span>Filtr samaradorligi <strong id="hero-filter-eff">{{ $filterEff }}%</strong></span>
+                    <!-- 4. Telemetry Pair (Floats around Drop on Desktop, Clean 2-Col Cards on Mobile) -->
+                    <div class="hero-metrics-pair">
+                        <div class="floating-reservoir-card" aria-label="Rezervuar suv zaxirasi">
+                            <div class="floating-reservoir-tag">REZERVUAR</div>
+                            <div id="hero-water-level" class="floating-reservoir-val">{{ $waterLevel }}%</div>
+                            <div class="floating-reservoir-sub">Toza suv zaxirasi</div>
+                            <div class="floating-bar-track" aria-hidden="true">
+                                <div id="hero-water-bar" class="floating-bar-fill" style="inline-size: {{ $waterLevel }}%;"></div>
                             </div>
                         </div>
 
-                        <!-- Live Status + Interactive Event Simulator -->
-                        <div class="hero-live-bar">
-                            <div id="pipe-status-bar" class="pipe-status-bar" data-state="{{ $pipeStatus === 'leak' ? 'leak' : 'ok' }}" role="status" aria-live="polite">
-                                <span class="pipe-status-left">
-                                    <span id="pipe-status-dot" class="status-dot {{ $pipeStatus === 'leak' ? 'status-dot--danger' : '' }}" aria-hidden="true"></span>
-                                    <span id="pipe-status-text">Quvurlar holati barqaror</span>
-                                </span>
-                                <span id="hero-filter-note" style="font-size:0.74rem;opacity:0.85;">
-                                    {{ $device ? $device->code : 'AQ-001' }} · {{ $wifiStatus === 'ulangan' ? 'onlayn' : 'oflayn' }}
-                                </span>
-                            </div>
+                        <div class="floating-eff-pill">
+                            <span class="status-dot status-dot--pulse" aria-hidden="true"></span>
+                            <span>Filtr samaradorligi <strong id="hero-filter-eff">{{ $filterEff }}%</strong></span>
+                        </div>
+                    </div>
 
-                            <div class="telemetry-sim-bar">
-                                <span class="telemetry-sim-label">Jonli demo:</span>
-                                <div class="telemetry-sim-actions">
-                                    <button type="button" id="sim-add-water" class="btn-micro">+ Suv qo'shish</button>
-                                    <button type="button" id="sim-toggle-leak" class="btn-micro btn-micro--danger" data-active="{{ $pipeStatus === 'leak' ? 'true' : 'false' }}">Sizishni sinash</button>
-                                    <button type="button" id="sim-refresh-filter" class="btn-micro">Filtrni yangilash</button>
-                                </div>
+                    <!-- 5. Live Status + Interactive Event Simulator -->
+                    <div class="hero-live-bar">
+                        <div id="pipe-status-bar" class="pipe-status-bar" data-state="{{ $pipeStatus === 'leak' ? 'leak' : 'ok' }}" role="status" aria-live="polite">
+                            <span class="pipe-status-left">
+                                <span id="pipe-status-dot" class="status-dot {{ $pipeStatus === 'leak' ? 'status-dot--danger' : '' }}" aria-hidden="true"></span>
+                                <span id="pipe-status-text">Quvurlar holati barqaror</span>
+                            </span>
+                            <span id="hero-filter-note" style="font-size:0.74rem;opacity:0.85;">
+                                {{ $device ? $device->code : 'AQ-001' }} · {{ $wifiStatus === 'ulangan' ? 'onlayn' : 'oflayn' }}
+                            </span>
+                        </div>
+
+                        <div class="telemetry-sim-bar">
+                            <span class="telemetry-sim-label">Jonli demo:</span>
+                            <div class="telemetry-sim-actions">
+                                <button type="button" id="sim-add-water" class="btn-micro">+ Suv qo'shish</button>
+                                <button type="button" id="sim-toggle-leak" class="btn-micro btn-micro--danger" data-active="{{ $pipeStatus === 'leak' ? 'true' : 'false' }}">Sizishni sinash</button>
+                                <button type="button" id="sim-refresh-filter" class="btn-micro">Filtrni yangilash</button>
                             </div>
                         </div>
                     </div>

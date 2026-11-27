@@ -2,7 +2,8 @@
 <html lang="uz">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#a4e1f2">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Aqua Smart — Admin boshqaruv paneli</title>
 
@@ -34,7 +35,11 @@
                     popovertarget="site-menu"
                     popovertargetaction="toggle"
                     aria-controls="site-menu"
+                    aria-label="Menyu"
                 >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
                     <span>Menyu</span>
                 </button>
 
@@ -43,6 +48,14 @@
                     <li><a href="#qurilmalar">Qurilmalar</a></li>
                     <li><a href="#murojaatlar">Murojaatlar</a></li>
                     <li><a href="{{ route('home') }}">Sayt ↗</a></li>
+                    <li class="menu-mobile-only">
+                        <form method="POST" action="{{ route('logout') }}" aria-label="Tizimdan chiqish (mobil)">
+                            @csrf
+                            <button type="submit" class="btn-danger-ghost" style="inline-size:100%;justify-content:center;padding:0.65rem 1rem;">
+                                Tizimdan chiqish
+                            </button>
+                        </form>
+                    </li>
                 </ul>
             </nav>
 
@@ -53,10 +66,10 @@
                     command="show-modal"
                     commandfor="add-device-dialog"
                 >
-                    + Yangi qurilma
+                    + Qurilma
                 </button>
 
-                <form method="POST" action="{{ route('logout') }}" aria-label="Tizimdan chiqish">
+                <form method="POST" action="{{ route('logout') }}" class="header-desktop-secondary" aria-label="Tizimdan chiqish">
                     @csrf
                     <button type="submit" class="btn-nav-ghost">
                         Chiqish
