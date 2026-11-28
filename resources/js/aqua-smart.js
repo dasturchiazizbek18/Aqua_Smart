@@ -504,8 +504,8 @@ function initFilterStageExplorer() {
             purity: '35%',
         },
         '2': {
-            title: "2-bosqich: Mayda shag'al qatlami",
-            detail: "O'rtacha kattalikdagi zarrachalarni to'xtatib, suv oqimi tezligini barqarorlashtiradi.",
+            title: "2-bosqich: Faollashtirilgan ko'mir qatlami",
+            detail: "Suvdagi yoqimsiz hid, sovun qoldiqlari va organik aralashmalarni chuqur adsorbsiya qilib zararsizlantiradi.",
             purity: '62%',
         },
         '3': {

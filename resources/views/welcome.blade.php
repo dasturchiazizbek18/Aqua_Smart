@@ -283,20 +283,20 @@
                             </g>
 
                             <g class="filter-layer-svg" data-svg-stage="2" data-active="false">
-                                <rect class="layer-outline" x="80" y="78" width="84" height="30" rx="4" fill="#cfc9c5" stroke="#5c544f"/>
-                                <circle cx="94" cy="91" r="4" fill="#5c544f"/>
-                                <circle cx="110" cy="95" r="4" fill="#78716c"/>
-                                <circle cx="126" cy="89" r="4" fill="#5c544f"/>
-                                <circle cx="142" cy="95" r="4" fill="#78716c"/>
-                                <circle cx="154" cy="90" r="3.5" fill="#5c544f"/>
-                                <text x="190" y="97" fill="#0b2033" font-size="11.5" font-weight="700">← Mayda shag'al</text>
+                                <rect class="layer-outline" x="80" y="78" width="84" height="30" rx="4" fill="#1e293b" stroke="#0f172a"/>
+                                <circle cx="94" cy="91" r="4" fill="#475569"/>
+                                <circle cx="110" cy="96" r="4.2" fill="#0f172a"/>
+                                <circle cx="126" cy="89" r="4" fill="#334155"/>
+                                <circle cx="142" cy="96" r="4.2" fill="#0f172a"/>
+                                <circle cx="154" cy="90" r="3.5" fill="#475569"/>
+                                <text x="190" y="97" fill="#0b2033" font-size="11.5" font-weight="700">← Faollashtirilgan ko'mir</text>
                             </g>
 
                             <g class="filter-layer-svg" data-svg-stage="3" data-active="false">
                                 <rect class="layer-outline" x="80" y="112" width="84" height="30" rx="4" fill="#fef0b5" stroke="#d9a617"/>
                                 <line x1="88" y1="124" x2="156" y2="124" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="2 5"/>
                                 <line x1="92" y1="133" x2="152" y2="133" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="2 4"/>
-                                <text x="190" y="131" fill="#92400e" font-size="11.5" font-weight="700">← Qum va shag'al</text>
+                                <text x="190" y="131" fill="#92400e" font-size="11.5" font-weight="700">← Tozalangan qum</text>
                             </g>
 
                             <g class="filter-layer-svg" data-svg-stage="4" data-active="false">
@@ -330,7 +330,7 @@
                                 <span class="pillar-check" aria-hidden="true">✓</span>
                                 <div>
                                     <strong style="color:var(--aqua-navy);">Ekologik tozalash:</strong>
-                                    Tabiiy mineral qatlamlar (tosh, shag'al, qum va zich paxta) suvni xlor yoki kimyoviy moddalarsiz zararsiz tiniqlashtiradi, natijada o'simliklar uchun xavfsiz suv olinadi.
+                                    Tabiiy qatlamlar (tosh, faollashtirilgan ko'mir, qum va zich paxta) suvni kimyoviy moddalarsiz zararsiz tiniqlashtiradi, natijada o'simliklar uchun xavfsiz suv olinadi.
                                 </div>
                             </div>
                             <div class="pillar-row">
@@ -404,11 +404,11 @@
                             <span class="stage-num-badge stage-num-badge--2">2</span>
                             <span class="stage-purity">62% tiniqlik</span>
                         </div>
-                        <h3 class="stage-title">2. Mayda shag'al qatlami</h3>
+                        <h3 class="stage-title">2. Faollashtirilgan ko'mir qatlami</h3>
                         <p class="stage-desc">
-                            O'rtacha zarrachalarni to'xtatib suv oqimini sekinlashtiradi. Bu qum qatlamida chuqur tozalash jarayoni sifatli kechishi uchun optimal bosim yaratadi.
+                            Suvdagi yoqimsiz hid, sovun qoldiqlari, organik aralashmalar va zararli moddalarni yutib (adsorbsiya qilib), suvni chuqur zararsizlantiradi.
                         </p>
-                        <div class="stage-meta">Qalinlik: ~7 sm · Fraksiya: 3–8 mm</div>
+                        <div class="stage-meta">Qalinlik: ~7 sm · Maxsus filtr ko'miri</div>
                     </button>
 
                     <button type="button" class="stage-card" data-filter-stage="3" aria-pressed="false">
@@ -532,7 +532,7 @@
                                         </tr>
                                         <tr>
                                             <th scope="row">Tabiiy filtr moduli</th>
-                                            <td>Tosh, shag'al, qum va zich paxta orqali tozalaydi</td>
+                                            <td>Tosh, faollashtirilgan ko'mir, qum va zich paxta orqali tozalaydi</td>
                                             <td><span class="status-tag status-tag--cyan">{{ ucfirst(str_replace('_', ' ', $filterModStatus)) }}</span></td>
                                         </tr>
                                         <tr>
@@ -847,7 +847,7 @@
                     <details class="faq-item">
                         <summary>Filtr qatlamlarini qancha vaqtda yangilash kerak va qanchaga tushadi?</summary>
                         <div class="faq-answer">
-                            Eng yuqoridagi katta tosh va shag'al yuvib qayta ishlatiladi. Zich paxta qatlamini har 1–2 haftada, tozalangan qumni esa har 3–4 haftada almashtirish tavsiya etiladi. Jarayon atigi <strong>10 daqiqa</strong> vaqt oladi va barcha materiallar mahalliy bozorda juda arzon topiladi.
+                            Eng yuqoridagi katta tosh yuvib qayta ishlatiladi. Zich paxta qatlamini har 1–2 haftada, faollashtirilgan ko'mir va tozalangan qumni esa har 3–4 haftada almashtirish tavsiya etiladi. Jarayon atigi <strong>10 daqiqa</strong> vaqt oladi va barcha materiallar mahalliy bozorda juda arzon topiladi.
                         </div>
                     </details>
 
