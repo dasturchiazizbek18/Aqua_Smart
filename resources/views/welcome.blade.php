@@ -197,12 +197,12 @@
 
                 <div class="problem-cards-3" style="margin-block-start:1.35rem;">
                     <article class="aqua-card problem-stat-card">
-                        <div class="stat-big stat-big--cyan">60%</div>
-                        <h3 class="problem-stat-title">Qayta ishlanmaydigan suv</h3>
+                        <div class="stat-big stat-big--cyan">45%</div>
+                        <h3 class="problem-stat-title">Nazoratsiz suv sarfi</h3>
                         <p class="problem-stat-text">
-                            Qo'l yuvish va maishiy yuvinish suvlari (kulrang suv) kanalizatsiyaga oqiziladi. Holbuki bu suv tarkibida og'ir zaharli chiqindilar yo'q va uni tabiiy tozalab sug'orishda qayta ishlatish mumkin.
+                            Hovli, gulzor va maktab maydonlarini sug'orishda toza ichimlik suvi hisobsiz ishlatiladi. Aniq o'lchov va qayta foydalanish tizimi yo'qligi sababli kunlik zaxiraning deyarli yarmi samarasiz ketadi.
                         </p>
-                        <div class="stat-footnote">O'rtacha 1 oilada oyiga ~2 500 – 4 000 L isrof</div>
+                        <div class="stat-footnote">Aqlli nazorat bilan suv sarfini 45% gacha tejash mumkin</div>
                     </article>
 
                     <article class="aqua-card problem-stat-card">
